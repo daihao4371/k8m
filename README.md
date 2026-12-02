@@ -34,15 +34,26 @@
 
 
 **k8m** 是一款AI驱动的 Mini Kubernetes AI Dashboard 轻量级控制台工具，专为简化集群管理设计。它基于 AMIS 构建，并通过  [
-`kom`](https://github.com/weibaohui/kom)  作为 Kubernetes API 客户端，**k8m** 内置了
-Qwen2.5-Coder-7B，支持deepseek-ai/DeepSeek-R1-Distill-Qwen-7B模型
-模型交互能力，同时支持接入您自己的私有化大模型（包括ollama）。
+`kom`](https://github.com/weibaohui/kom)  作为 Kubernetes API 客户端，**k8m** 支持接入您自己的大模型（包括ollama等私有化部署）。AI功能需自行配置模型API Key后使用，不提供内置模型。
 
-### 演示DEMO
 
-[DEMO](http://107.150.119.151:3618)
-[DEMO-InCluster模式](http://107.150.119.151:31999)
-用户名密码 demo/demo
+# 快速体验
+本项目提供cnb 在线访问地址 [k8m](https://cnb.cool/znb/qifei/-/tree/main/letsfly/justforfun/k8m)
+
+1. fork 这个项目后，
+1. 点击 仓库右上角 🛫起飞 按钮，
+1. 选择云IDE，
+1. 进入终端
+1. 输入cd `letsfly/justforfun/k8m  && docker-compose up -d && docker-compose ps `
+1. 进入端口 （在终端 tab页面右边）
+1. 新建端口转发，填入8888，确定
+1. 点击生成的转发地址，打开k8m 登录页面
+1. 输入用户名密码：k8m k8m 。
+1. 🛫
+
+ 
+
+![](../../../public/k8m.webp)
 
 ### 文档
 
@@ -102,7 +113,7 @@ Usage of ./k8m:
       --connect-cluster                  启动集群是是否自动连接现有集群，默认关闭
   -d, --debug                            调试模式
       --in-cluster                       是否自动注册纳管宿主集群，默认启用
-      --jwt-token-secret string          登录后生成JWT token 使用的Secret (default "your-secret-key")
+      --jwt-token-secret string          已废弃，无实际作用（登录凭证已改为服务端会话）
   -c, --kubeconfig string                kubeconfig文件路径 (default "/root/.kube/config")
       --kubectl-shell-image string       Kubectl Shell 镜像。默认为 bitnami/kubectl:latest，必须包含kubectl命令 (default "bitnami/kubectl:latest")
       --log-v int                        klog的日志级别klog.V(2) (default 2)
@@ -176,10 +187,12 @@ kubectl apply -f https://raw.githubusercontent.com/weibaohui/k8m/refs/heads/main
 
 ## **ChatGPT 配置指南**
 
-### 内置GPT
+k8m 不提供内置模型，使用AI功能前请先配置您自己的模型API Key：
 
-从v0.0.8版本开始，将内置GPT，无需配置。
-如果您需要使用自己的GPT，请参考以下文档。
+1. 在管理后台 `平台设置-AI模型配置` 中添加模型（填写API Key、API地址、模型名称）
+2. 在 `平台设置-AI运行配置` 中选择默认模型
+
+也可以参考以下文档：
 
 - [自托管/自定义大模型支持](docs/use-self-hosted-ai.md) - 如何使用自托管的
 - [Ollama配置](docs/ollama.md) - 如何配置使用Ollama大模型。
@@ -238,10 +251,13 @@ pnpm run dev
 
 [eryajf](https://github.com/eryajf):为我们提供了非常好用的github actions，为k8m增加了自动化的发版、构建、发布等功能
 
-## 联系我
 
-微信（大罗马的太阳） 搜索ID：daluomadetaiyang,备注k8m。
-<br><img width="214" alt="Image" src="https://github.com/user-attachments/assets/166db141-42c5-42c4-9964-8e25cf12d04c" />
 
-## 微信群
-![输入图片说明](https://foruda.gitee.com/images/1772109559477236583/f944273f_77493.png "屏幕截图")
+## Hosted deployment
+
+A hosted deployment is available on [Fronteir AI](https://fronteir.ai/mcp/weibaohui-k8m).
+
+## 联系我 飞书群
+
+![输入图片说明](https://foruda.gitee.com/images/1774880015525784725/4fd67005_77493.png "屏幕截图")
+
